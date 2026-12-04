@@ -4,10 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
     <title>Personal Blog</title>
 </head>
 <body>
     <h1 id="header"></h1>
+    
+    <!-- Form Creation -->
+    <form id="form-container">
+        <section>
+            <label for="form-title">Title</label>
+            <input type="text" name="form-title" id="form-title">
+            <span class="error-message" id="title-error"></span>
+        </section>
+        <section>
+            <label for="form-description">Description</label>
+            <textarea name="" id="form-description" placeholder="Type your description" maxlength="200" required></textarea>
+            <span class="error-message" id="desc-error"></span>
+        </section>
+        <section>
+            <button type="submit" id="form-submit">Post</button>
+        </section>
+    </form>
+
+    <!-- Post Section -->
+    <section id="posts-container"></section>
 </body>
 </html>
