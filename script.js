@@ -35,10 +35,43 @@ form.addEventListener('submit', (event) => {
         content.setCustomValidity(`The max character limit is ${content.maxlength}`)
     }
     
-    // Post Creation
-    
     // post array
     const posts = []
+
+    // Post Creation
+
+    postsContainer.addEventListener('click', (event) => {
+        // handle delete
+        if (event.target.classList.contains('delete-btn')) {
+            const idToDelete = Number(<unsafe_url>event.target.dataset.id</unsafe_url>)
+
+            // keep posts that don't match the id —— delete single item
+            posts = posts.filter(post => <unsafe_url>post.id</unsafe_url> !== idToDelete)
+
+            // save and re-render the page
+            localStorage.setItem('blogPosts', JSON.stringify(posts))
+            renderPosts()
+        }
+
+        // handling edits
+        if (event.target.classList.contains('edit-btn')) {
+            const idToEdit = Number(<unsafe_url>event.target.dataset.id</unsafe_url>)
+
+            // find the specific post to edit
+            const postToEdit = posts.find(post => <unsafe_url>event.tartget.dataset.id</unsafe_url> === idToEdit)
+
+            if (postToEdit) {
+                // populate form inputs with existing data
+                titleInput.value = postToEdit.title
+                descInput.value = postToEdit.content
+
+                // delete post from the array
+                posts = posts.filter(post => <unsafe_url>post.id</unsafe_url> !== idToEdit)
+                localStorage.setItem('blogPosts', JSON.stringify(posts))
+                renderPosts()
+            }
+        }
+    })
 
     // create the object(s)
     const newPost = {
