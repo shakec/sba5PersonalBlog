@@ -1,5 +1,5 @@
 // define and select the elements I need
-const form = document.getElementById('forom-container')
+const form = document.getElementById('form-container')
 const titleInput = document.getElementById('form-title')
 const descInput = document.getElementById('form-description')
 const titleError = document.getElementById('title-error')
@@ -8,70 +8,62 @@ const postsContainer = document.getElementById('posts-container')
 
 // Local Storage Setup
 
-// checking if there are saved posts
+// checking if there are saved posts within the array
 let posts = JSON.parse(localStorage.getItem('blogPosts')) || []
 
-// Evetn Listeners & Validations 
+// display the posts (global scope)!!
+function renderPosts() {
+    postsContainer.innerHTML = ''
+    
+    // loop through the posts array
+    posts.forEach(post => {
+        const postElement = document.createElement('article') // create variable for new article element
+        postElement.classList.add('post-card') // create new element for post card
+        
+        // display the blog card with edit and delete buttons
+        // using template literals to call variables
+        postElement.innerHTML = `
+            <h3>${post.title}</h3>
+            <p><small>${post.timestamp}</small></p>
+            <p>${post.content}</p>
+            <button class="edit-btn" data-id="${post.id}">Edit</button>
+            <button class="delete-btn" data-id="${post.id}">Delete</button>
+        `
+
+        postsContainer.appendChild(postElement)
+    })
+}
+
+// immediately call the posts when the script loads
+renderPosts()
+
+// Event Listeners & Validations 
 form.addEventListener('submit', (event) => {
     event.preventDefault()
 
     // clear previous error msgs
-    // titleError.textContent = ''
-    // descError.textContent = ''
+    titleError.textContent = ''
+    descError.textContent = ''
 
     // create variables of the inputs that remove the whitespaces
     const title = titleInput.value.trim()
     const content = descInput.value.trim()
 
+    let isValid = true
+
     // validating title input
-    if (title.validity.valueMissing) {
-        title.setCustomValidity('Title is required.')
+    if (!title) {
+        titleError.textContent = 'Title is required.'
+        isValid = false
     }
 
     // validating description
-    if (content.validity.valueMissing) {
-        content.setCustomValidity('Post description is required')
-    } else if (content.validity.tooLong) {
-        content.setCustomValidity(`The max character limit is ${content.maxlength}`)
-    }
+    if (!content) {
+        descError.textContent = 'Post description is required'
+        isValid = false
+    } 
     
-    // post array
-    const posts = []
-
-    // Post Creation
-
-    postsContainer.addEventListener('click', (event) => {
-        // handle delete
-        if (event.target.classList.contains('delete-btn')) {
-            const idToDelete = Number(<unsafe_url>event.target.dataset.id</unsafe_url>)
-
-            // keep posts that don't match the id —— delete single item
-            posts = posts.filter(post => <unsafe_url>post.id</unsafe_url> !== idToDelete)
-
-            // save and re-render the page
-            localStorage.setItem('blogPosts', JSON.stringify(posts))
-            renderPosts()
-        }
-
-        // handling edits
-        if (event.target.classList.contains('edit-btn')) {
-            const idToEdit = Number(<unsafe_url>event.target.dataset.id</unsafe_url>)
-
-            // find the specific post to edit
-            const postToEdit = posts.find(post => <unsafe_url>event.tartget.dataset.id</unsafe_url> === idToEdit)
-
-            if (postToEdit) {
-                // populate form inputs with existing data
-                titleInput.value = postToEdit.title
-                descInput.value = postToEdit.content
-
-                // delete post from the array
-                posts = posts.filter(post => <unsafe_url>post.id</unsafe_url> !== idToEdit)
-                localStorage.setItem('blogPosts', JSON.stringify(posts))
-                renderPosts()
-            }
-        }
-    })
+    if (!isValid) return
 
     // create the object(s)
     const newPost = {
@@ -81,35 +73,48 @@ form.addEventListener('submit', (event) => {
         timestamp: new Date().toLocaleString() // constructor that creates a locale save of the date and returns it in a human way
     }
 
-    // add to array and local storage
+    // add to (global) array and local storage
     posts.push(newPost)
-    localStorage.setItem('blogPosts' JSON.stringify(posts))
+    localStorage.setItem('blogPosts', JSON.stringify(posts))
 
     // clear input fields
     form.reset()
 
-    // display the post!!
-    function renderPosts() {
-        postsContainer.innerHTML = ''
-        
-        // loop through the posts array
-        posts.forEach(post => {
-            const postElement = document.createElement('article') // create variable for new article element
-            postElement.classList.add('post-card') // create new element for post card
-            
-            // display the blog card with edit and delete buttons
-            // using template literals to call variables
-            postElement.innerHTML = `
-                <h3>${post.title}</h3>
-                <p><small>${post.timestamp}</small></p>
-                <p>${post.content}</p>
-                <button class="edit-btn" data-id="${<unsafe_url>post.id</unsafe_url>}">Edit</button>
-                <button class="delete-btn" data-id="${<unsafe_url>post.id</unsafe_url>}">Delete</button>
-            `
-    
-            postsContainer.appendChild(postElement)
-        })
-    }
-    // immediately call the posts when the script loads
+    // re-render
     renderPosts()
+
 })
+
+// Post Creation —— event listener for edit & delete (global scope)
+    postsContainer.addEventListener('click', (event) => {
+        // handle delete
+        if (event.target.classList.contains('delete-btn')) {
+            const idToDelete = Number(event.target.dataset.id)
+
+            // keep posts that don't match the id —— delete single item
+            posts = posts.filter(post => post.id !== idToDelete)
+
+            // save and re-render the page
+            localStorage.setItem('blogPosts', JSON.stringify(posts))
+            renderPosts()
+        }
+
+        // handling edits
+        if (event.target.classList.contains('edit-btn')) {
+            const idToEdit = Number(event.target.dataset.id)
+
+            // find the specific post to edit
+            const postToEdit = posts.find(post => post.id === idToEdit)
+
+            if (postToEdit) {
+                // populate form inputs with existing data
+                titleInput.value = postToEdit.title
+                descInput.value = postToEdit.content
+
+                // delete post from the array
+                posts = posts.filter(post => post.id !== idToEdit)
+                localStorage.setItem('blogPosts', JSON.stringify(posts))
+                renderPosts()
+            }
+        }
+    })
