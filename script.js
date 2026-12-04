@@ -18,6 +18,8 @@ function renderPosts() {
     // loop through the posts array
     posts.forEach(post => {
         const postElement = document.createElement('article') // create variable for new article element
+        postElement.className = 'card w-50 p-4 gap-2 mt-3'
+
         postElement.classList.add('post-card') // create new element for post card
         
         // display the blog card with edit and delete buttons
@@ -26,8 +28,8 @@ function renderPosts() {
             <h3>${post.title}</h3>
             <p><small>${post.timestamp}</small></p>
             <p>${post.content}</p>
-            <button class="edit-btn" data-id="${post.id}">Edit</button>
-            <button class="delete-btn" data-id="${post.id}">Delete</button>
+            <button class="edit-btn btn btn-primary" data-id="${post.id}">Edit</button>
+            <button class="delete-btn btn btn-secondary" data-id="${post.id}">Delete</button>
         `
 
         postsContainer.appendChild(postElement)
@@ -59,7 +61,7 @@ form.addEventListener('submit', (event) => {
 
     // validating description
     if (!content) {
-        descError.textContent = 'Post description is required'
+        descError.textContent = 'Post description is required.'
         isValid = false
     } 
     
