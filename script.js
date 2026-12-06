@@ -56,12 +56,14 @@ form.addEventListener('submit', (event) => {
     // validating title input
     if (!title) {
         titleError.textContent = 'Title is required.'
+        titleError.className = 'text-danger'
         isValid = false
     }
-
+    
     // validating description
     if (!content) {
         descError.textContent = 'Post description is required.'
+        descError.className = 'text-danger'
         isValid = false
     } 
     
