@@ -16,4 +16,4 @@ To help me I created an question and answer session with siri (feeding it the mo
 6. styling with bootstrap, which I can do quick styles even though I really wanted to style it better.
 
 ## Issues and/or Features not Present
-I think the error messaging for the title input field isn't what it should be. And I would have liked to tighten the UX more by having the form separated from the posts like on a different screen or something.
+~~I think the error messaging for the title input field isn't what it should be~~ never mind I fixed it! And I would have liked to tighten the UX more by having the form separated from the posts like on a different screen or something.
